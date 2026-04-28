@@ -1,6 +1,9 @@
 from langgraph.graph import StateGraph, END
 
-from .agents import coordinator_agent, curriculum_agent, resource_agent, assessment_agent
+from .coordinator import coordinator_agent
+from .curriculum import curriculum_agent
+from .resource import resource_agent
+from .assessment import assessment_agent
 from .state import WorkflowState
 
 
