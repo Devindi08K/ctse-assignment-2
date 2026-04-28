@@ -1,0 +1,22 @@
+{
+  "beginner": [
+    "Learning strategy and study planning",
+    "Python basics",
+    "Data types and control flow",
+    "Functions and modules",
+    "Data analysis with pandas",
+    "Visualization with matplotlib",
+    "Mini-project development",
+    "Presentation and reflection"
+  ],
+  "intermediate": [
+    "Advanced Python patterns",
+    "Data cleaning pipelines",
+    "Exploratory data analysis",
+    "Feature engineering",
+    "Model selection basics",
+    "Evaluation metrics",
+    "Deployment fundamentals",
+    "Project reporting"
+  ]
+}
