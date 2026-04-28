@@ -1,5 +1,9 @@
 import { useMemo, useState } from "react";
 import { BrowserRouter, Link, Navigate, Route, Routes } from "react-router-dom";
+import CoordinatorPage from "./CoordinatorPage";
+import CurriculumPage from "./CurriculumPage";
+import ResourcePage from "./ResourcePage";
+import AssessmentPage from "./AssessmentPage";
 
 const API_BASE = "http://localhost:4000/api";
 
@@ -122,23 +126,6 @@ function MainDashboard() {
   );
 }
 
-function MemberPage({ title, scope, files }) {
-  return (
-    <section className="space-y-4 rounded-xl border border-slate-800 bg-slate-900 p-6">
-      <h2 className="text-xl font-semibold">{title}</h2>
-      <p className="text-slate-300">{scope}</p>
-      <div className="rounded-md border border-slate-700 bg-slate-950 p-3 text-sm">
-        <div className="mb-2 font-semibold">Evidence files</div>
-        {files.map((file) => (
-          <div key={file} className="text-slate-300">
-            - {file}
-          </div>
-        ))}
-      </div>
-    </section>
-  );
-}
-
 function Layout() {
   return (
     <main className="min-h-screen bg-slate-950 px-6 py-10 text-slate-100">
@@ -147,17 +134,17 @@ function Layout() {
           <Link className="rounded-md border border-slate-700 px-3 py-1 hover:bg-slate-800" to="/dashboard">
             Main
           </Link>
-          <Link className="rounded-md border border-slate-700 px-3 py-1 hover:bg-slate-800" to="/member-1">
-            Member 1
+          <Link className="rounded-md border border-slate-700 px-3 py-1 hover:bg-slate-800" to="/coordinator">
+            Coordinator
           </Link>
-          <Link className="rounded-md border border-slate-700 px-3 py-1 hover:bg-slate-800" to="/member-2">
-            Member 2
+          <Link className="rounded-md border border-slate-700 px-3 py-1 hover:bg-slate-800" to="/curriculum">
+            Curriculum
           </Link>
-          <Link className="rounded-md border border-slate-700 px-3 py-1 hover:bg-slate-800" to="/member-3">
-            Member 3
+          <Link className="rounded-md border border-slate-700 px-3 py-1 hover:bg-slate-800" to="/resource">
+            Resource
           </Link>
-          <Link className="rounded-md border border-slate-700 px-3 py-1 hover:bg-slate-800" to="/member-4">
-            Member 4
+          <Link className="rounded-md border border-slate-700 px-3 py-1 hover:bg-slate-800" to="/assessment">
+            Assessment
           </Link>
           <Link className="rounded-md border border-indigo-700 px-3 py-1 hover:bg-indigo-900/40" to="/rubric-status">
             Rubric Status
@@ -167,46 +154,10 @@ function Layout() {
         <Routes>
           <Route path="/" element={<Navigate to="/dashboard" replace />} />
           <Route path="/dashboard" element={<MainDashboard />} />
-          <Route
-            path="/member-1"
-            element={
-              <MemberPage
-                title="Member 1 - Coordinator + Sanitization Tool"
-                scope="Prompt design, constraints, and safety checks for incoming goals."
-                files={["src/education_mas/agents.py", "src/education_mas/tools.py", "tests/evaluation_harness.py"]}
-              />
-            }
-          />
-          <Route
-            path="/member-2"
-            element={
-              <MemberPage
-                title="Member 2 - Curriculum + Topic Loader Tool"
-                scope="8-week plan generation using learner level and local knowledge base."
-                files={["src/education_mas/agents.py", "data/education_topics.json", "tests/test_tools.py"]}
-              />
-            }
-          />
-          <Route
-            path="/member-3"
-            element={
-              <MemberPage
-                title="Member 3 - Resource + Wiki Lookup Tool"
-                scope="Free resource curation and contextual grounding from public API."
-                files={["src/education_mas/agents.py", "src/education_mas/tools.py", "logs/*.jsonl"]}
-              />
-            }
-          />
-          <Route
-            path="/member-4"
-            element={
-              <MemberPage
-                title="Member 4 - Assessment + Output Writer Tool"
-                scope="Quiz/rubric generation and final report artifact writing."
-                files={["src/education_mas/agents.py", "src/education_mas/tools.py", "outputs/*.md"]}
-              />
-            }
-          />
+          <Route path="/coordinator" element={<CoordinatorPage />} />
+          <Route path="/curriculum" element={<CurriculumPage />} />
+          <Route path="/resource" element={<ResourcePage />} />
+          <Route path="/assessment" element={<AssessmentPage />} />
           <Route
             path="/rubric-status"
             element={
